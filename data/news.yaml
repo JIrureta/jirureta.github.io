@@ -2,7 +2,7 @@
 - date: "2026-11"
   text: "New preprint: [DPMA](publications/dpma/) learns how to compress Mixture-of-Experts models under a global expert budget, without retraining."
 - date: "2026-11"
-  text: "Co-authored [KeyedLex](publications/keyedlex/), a sentence-keyed watermark for LLMs that resists design-aware attackers."
+  text: "New preprint: [KeyedLex](publications/keyedlex/), a sentence-keyed watermark for LLMs that resists design-aware attackers."
 - date: "2026-09"
   text: "Started a research visit at the [Machine Learning Systems Lab (CaMLSys)](https://mlsys.cst.cam.ac.uk/), University of Cambridge."
 - date: "2026-03"

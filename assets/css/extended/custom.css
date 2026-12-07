@@ -1,6 +1,6 @@
 :root {
-    --accent: #b4235a;
-    --accent-soft: rgba(180, 35, 90, 0.09);
+    --accent: #2a5db0;
+    --accent-soft: rgba(42, 93, 176, 0.08);
     --muted-soft: rgba(0, 0, 0, 0.05);
     --card-border: rgb(232, 230, 228);
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -12,8 +12,8 @@
 .dark {
     --theme: rgb(22, 23, 26);
     --entry: rgb(32, 33, 37);
-    --accent: #f27aa5;
-    --accent-soft: rgba(242, 122, 165, 0.12);
+    --accent: #8ab4f8;
+    --accent-soft: rgba(138, 180, 248, 0.12);
     --muted-soft: rgba(255, 255, 255, 0.06);
     --card-border: rgb(48, 49, 54);
 }

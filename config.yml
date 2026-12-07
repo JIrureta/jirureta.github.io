@@ -65,7 +65,7 @@ params:
 
     assets:
         disableScrollBarStyle: true
-        theme_color: "#b4235a"
+        theme_color: "#2a5db0"
     label:
       text: "Jon Irureta"
 
