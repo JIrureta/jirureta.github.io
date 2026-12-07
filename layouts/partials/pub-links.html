@@ -1,0 +1,10 @@
+{{- if or .Params.links .Params.bibtex }}
+<div class="pub-links">
+  {{- range .Params.links }}
+  <a class="pub-link" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+  {{- end }}
+  {{- if .Params.bibtex }}
+  <a class="pub-link" href="{{ .RelPermalink }}#bibtex">BibTeX</a>
+  {{- end }}
+</div>
+{{- end }}

@@ -1,0 +1,35 @@
+{{- define "main" }}
+<article class="post-single pub-single">
+  <header class="post-header">
+    <p class="pub-venue">
+      <span class="badge{{ if eq .Params.status "preprint" }} badge-muted{{ end }}">{{ .Params.venue_short | default .Params.venue }}</span>
+      <em>{{ .Params.venue }}</em>, {{ .Date.Year }}
+    </p>
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- partial "pub-authors.html" . }}
+    {{- partial "pub-links.html" . }}
+  </header>
+
+  {{- with .Params.teaser }}{{ with $.Resources.GetMatch . }}
+  {{- $img := .Fit "1440x1440 q90" }}
+  <figure class="pub-figure">
+    <img src="{{ $img.RelPermalink }}" alt="{{ $.Params.teaser_caption | default $.Title }}" width="{{ $img.Width }}" height="{{ $img.Height }}">
+    {{- with $.Params.teaser_caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+  </figure>
+  {{- end }}{{ end }}
+
+  {{- with .Params.tldr }}
+  <p class="pub-tldr-lg"><span>TL;DR</span> {{ . | markdownify }}</p>
+  {{- end }}
+
+  <div class="post-content">
+    <h2>Abstract</h2>
+    {{ .Content }}
+
+    {{- with .Params.bibtex }}
+    <h2 id="bibtex">Citation</h2>
+    {{ highlight (trim . "\n") "bibtex" "" }}
+    {{- end }}
+  </div>
+</article>
+{{- end }}

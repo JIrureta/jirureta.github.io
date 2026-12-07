@@ -141,6 +141,25 @@
     {{- end }}
 </noscript>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+{{- if eq .Section "publications" | and .IsPage }}
+<meta name="citation_title" content="{{ .Title }}">
+{{- range .Params.authors }}
+<meta name="citation_author" content="{{ . }}">
+{{- end }}
+<meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}">
+{{- if eq .Params.status "preprint" }}
+<meta name="citation_technical_report_institution" content="{{ .Params.venue }}">
+{{- else }}
+<meta name="citation_journal_title" content="{{ .Params.venue }}">
+{{- end }}
+{{- with .Params.pdf }}<meta name="citation_pdf_url" content="{{ . }}">{{ end }}
+{{- with .Params.doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+{{- end }}
+
 {{- partial "templates/opengraph.html" . }}
 {{- partial "templates/twitter_cards.html" . }}
 {{- partial "templates/schema_json.html" . }}

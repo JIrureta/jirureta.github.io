@@ -1,0 +1,13 @@
+# Newest first. date is YYYY-MM; text is markdown.
+- date: "2026-11"
+  text: "New preprint: [DPMA](publications/dpma/) learns how to compress Mixture-of-Experts models under a global expert budget, without retraining."
+- date: "2026-11"
+  text: "Co-authored [KeyedLex](publications/keyedlex/), a sentence-keyed watermark for LLMs that resists design-aware attackers."
+- date: "2026-09"
+  text: "Started a research visit at the [Machine Learning Systems Lab (CaMLSys)](https://mlsys.cst.cam.ac.uk/), University of Cambridge."
+- date: "2026-03"
+  text: "New preprint: [GRACE](publications/grace/) cuts the memory of expansion-based class-incremental learning by up to 73%."
+- date: "2026-02"
+  text: "New preprint: [Split-MoPE](publications/split-mope/), a mixture of predefined experts for vertical FL with misaligned data. [Code](https://github.com/ai-digilab/Split-MoPE) available."
+- date: "2026-01"
+  text: "[APC-VFL](publications/apc-vfl/) is published in *Knowledge-Based Systems*."

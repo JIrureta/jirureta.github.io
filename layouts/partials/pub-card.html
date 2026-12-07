@@ -1,0 +1,21 @@
+{{- $teaser := "" }}
+{{- with .Params.teaser }}{{ with $.Resources.GetMatch . }}{{ $teaser = .Fit "480x320 q85" }}{{ end }}{{ end }}
+<article class="pub-card">
+  <a class="pub-thumb{{ if not $teaser }} pub-thumb-empty{{ end }}" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- if $teaser }}
+    <img src="{{ $teaser.RelPermalink }}" alt="" loading="lazy" width="{{ $teaser.Width }}" height="{{ $teaser.Height }}">
+    {{- else }}
+    <span>{{ .Params.venue_short | default "Preprint" }}</span>
+    {{- end }}
+  </a>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{- partial "pub-authors.html" . }}
+    <p class="pub-venue">
+      <span class="badge{{ if eq .Params.status "preprint" }} badge-muted{{ end }}">{{ .Params.venue_short | default .Params.venue }}</span>
+      <em>{{ .Params.venue }}</em>, {{ .Date.Year }}
+    </p>
+    {{- with .Params.tldr }}<p class="pub-tldr">{{ . | markdownify }}</p>{{ end }}
+    {{- partial "pub-links.html" . }}
+  </div>
+</article>

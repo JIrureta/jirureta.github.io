@@ -1,77 +1,63 @@
-baseURL: "https://jirureta.github.io" 
+baseURL: "https://jirureta.github.io"
 title: Jon Irureta
 theme: PaperMod
 
-enableInlineShortcodes: true
 enableRobotsTXT: true
-pagination:
-  pagerSize: 20
-
-taxonomies:
-    tag: tags
+disableKinds: ["taxonomy", "term"]
 
 menu:
     main:
+        - name: Publications
+          url: publications/
+          weight: 1
         - name: News
-          url: books/
-          weight: 5 
-        - name: Papers
-          url: papers/
+          url: "#news"
           weight: 2
-        - name: Talks
-          url: data/
-          weight: 4
+        - name: CV
+          url: CV.pdf
+          weight: 3
 
 params:
-    description: "This website hosts Jon Irureta Barrena's research papers, curriculum vitae, and contact information."
+    description: "Jon Irureta is a PhD researcher at Ikerlan and the University of the Basque Country, visiting CaMLSys at the University of Cambridge, working on AI efficiency from training to deployment."
     author: Jon Irureta
-    # googleAnalyticsID: "G-XXXXX"
+    me: "Jon Irureta"
+    images: ["og-image.png"]
     DateFormat: "January 2006"
-    defaultTheme: dark
-    hideFooter: true
-    disableThemeToggle: true
+    defaultTheme: auto
+    disableThemeToggle: false
+    hideFooter: false
     ShowShareButtons: false
     ShowReadingTime: false
-    disableSpecial1stPost: true
-    disableAnchoredHeadings: true
     ShowPostNavLinks: false
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
-    ShowAllPagesInArchive: false
-    MainSections: ["books","courses","papers","data"]
-    ShowToc: false
+    disableAnchoredHeadings: true
     disableScrollToTop: true
-    TocOpen: true
-    ShowWordCount: false
-    UseHugoToc: true
+    ShowToc: false
     comments: false
     math: true
-    profileMode:
-          enabled: true
-          title: Jon Irureta
-          subtitle: |
-            I am a first year PhD student at **Ikerlan** and the **University of the Basque Country**. I focus on the challenges of training models over distributed data. My work has focused on Vertical Federated Learning, exploring how to build collaborative models when features are split across different entities. I am currently looking to expand my research into Model Merging and other emerging techniques for integrating knowledge from decentralized systems.
+    newsOnHome: 6
 
-            My work is supervised by _[Gorka Azkune](https://gazkune.github.io)_ (University of the Basque Country), _[Javier Fernandez-Marques](https://jafermarq.com)_ (Flower Labs/University of Cambridge), Jon Imaz and Aizea Lojo (Ikerlan).
-          imageUrl: "pulpi-2.png"
-          imageWidth: 160
-          imageHeight: 160
-          buttons:
-            - name: Papers
-              url: papers/
-            - name: Talks
-              url: data/
-            - name: News
-              url: books/
+    home:
+        photo: "pulpi-2.png"
+        role: "PhD Researcher"
+        affiliations:
+            - name: "Ikerlan"
+              url: "https://www.ikerlan.es/en"
+            - name: "University of the Basque Country"
+              url: "https://www.ehu.eus/en"
+        visiting:
+            label: "Visiting PhD student"
+            name: "CaMLSys, University of Cambridge"
+            url: "https://mlsys.cst.cam.ac.uk/"
+
     socialIcons:
         - name: CV
           url: CV.pdf
         - name: Email
           url: mailto:jirureta@ikerlan.es
-        - name: Location
-          url: location/
         - name: Google Scholar
-          url: https://scholar.google.com/citations?user=Ev3aiKQAAAAJ&hl=es
+          url: https://scholar.google.com/citations?user=Ev3aiKQAAAAJ
         - name: GitHub
           url: https://github.com/JIrureta
         - name: LinkedIn
@@ -79,13 +65,9 @@ params:
 
     assets:
         disableScrollBarStyle: true
-    cover:
-        hiddenInList: false
-        hiddenInSingle: true
+        theme_color: "#b4235a"
     label:
       text: "Jon Irureta"
-      icon: flavicon.png
-      iconHeight: 24
 
 markup:
     goldmark:
@@ -93,8 +75,4 @@ markup:
             unsafe: true
     highlight:
         guessSyntax: true
-        style: autumn 
-    tableOfContents:
-        endLevel: 2
-        ordered: false
-        startLevel: 2
+        style: monokai
